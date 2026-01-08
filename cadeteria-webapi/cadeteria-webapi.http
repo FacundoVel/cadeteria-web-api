@@ -1,0 +1,6 @@
+@cadeteria_webapi_HostAddress = http://localhost:5203
+
+GET {{cadeteria_webapi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
