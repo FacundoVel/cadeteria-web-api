@@ -1,4 +1,4 @@
-namespace Cadeteria.Models
+namespace SistemaCadeteria.Models
 {
     public class Cliente
     {

@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Cadeteria.Models
+namespace SistemaCadeteria.Models
 {
     public class Cadeteria
     {

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("cadeteria-webapi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8a1a9e6127e4268409284352965cfbafe4c9f45b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+afb2b374982e9344a8724948f28201c3da9af434")]
 [assembly: System.Reflection.AssemblyProductAttribute("cadeteria-webapi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("cadeteria-webapi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

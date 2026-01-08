@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
-using Cadeteria.Models;
+using SistemaCadeteria.Models;
 using System.ComponentModel;
 
-namespace Cadeteria.Controllers
+namespace SistemaCadeteria.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
@@ -33,13 +33,14 @@ namespace Cadeteria.Controllers
             var informe = new List<object>();
             double totalGeneral = 0;
 
-            foreach(var cadete in _cadeteria.ListadoCadetes)
+            foreach (var cadete in _cadeteria.ListadoCadetes)
             {
-                double jornal = _cadeteria.JonalACobrar(cadete.Id);
+                double jornal = _cadeteria.JornalACobrar(cadete.Id);
+
                 int envios = _cadeteria.ListadoPedidos.Count(p =>
-                p.CadeteAsignado != null &&
-                p.CadeteAsignado.Id == cadete.Id &&
-                p.Estado == EstadoPedido.Entregado);
+                    p.CadeteAsignado != null &&
+                    p.CadeteAsignado.Id == cadete.Id &&
+                    p.Estado == EstadoPedido.Entregado);
 
                 totalGeneral += jornal;
 
@@ -50,19 +51,20 @@ namespace Cadeteria.Controllers
                     MontoGanado = jornal
                 });
             }
-            return Ok(new { InformeDetallado = informe, TotalRecaudado = totalGeneral});
+            return Ok(new { InformeDetallado = informe, TotalRecaudado = totalGeneral });
         }
 
         [HttpPost("AgregarPedido")]
-        public IActionResult AgregarPedido([FromBody] PedidoRquest datos)
+        public IActionResult AgregarPedido([FromBody] PedidoRequest datos)
         {
             var nroPedido = _cadeteria.AltaPedido(
-                datos.Obs,
-                datos.Cliente.Nombre,
-                datos.Cliente.Direccion,
-                datos.Cliente.Telefono,
-                datos.Cliente.referencia
+                datos.Obs, 
+                datos.Cliente.Nombre, 
+                datos.Cliente.Direccion, 
+                datos.Cliente.Telefono, 
+                datos.Cliente.Referencia
             );
+
             return Ok($"Pedido creado exitosamente con número: {nroPedido}");
         }
 
@@ -71,43 +73,35 @@ namespace Cadeteria.Controllers
         {
             bool resultado = _cadeteria.AsignarPedido(idPedido, idCadete);
 
-            if(resultado)
-            {
+            if (resultado)
                 return Ok($"Pedido {idPedido} asignado al cadete {idCadete}");
-            }
             else
-            {
-                return BadRequest("No se pudo asignar. Verifica los ID");
-            }
+                return BadRequest("No se pudo asignar. Verificá los ID.");
         }
 
         [HttpPut("CambiarEstadoPedido")]
         public IActionResult CambiarEstadoPedido(int idPedido, EstadoPedido nuevoEstado)
         {
-            bool resultado = _cadeteria.CambiarEstado(idPedido, (int)nuevoEstado);
+            bool resultado = _cadeteria.CambiarEstadoPedido(idPedido, (int)nuevoEstado);
 
-            if(resultado)
-            {
+            if (resultado)
                 return Ok($"Estado del pedido {idPedido} actualizado a {nuevoEstado}");
-            }
             else
-            {
-                return BadRequest("No se encontro el pedido.");
-            }
+                return BadRequest("No se encontró el pedido.");
         }
+    }
 
-        public class PedidoRequest
-        {
-            public string Obs {get; set;}
-            public ClienteRequest Cliente {get; set;}
-        }
-        
-        public class ClienteRequest
-        {
-            public string Nombre {get; set;}
-            public string Direccion {get; set;}
-            public string Telefono {get; set;}
-            public string referencia {get; set;}
-        }
+    public class PedidoRequest
+    {
+        public string Obs { get; set; }
+        public ClienteRequest Cliente { get; set; }
+    }
+
+    public class ClienteRequest
+    {
+        public string Nombre { get; set; }
+        public string Direccion { get; set; }
+        public string Telefono { get; set; }
+        public string Referencia { get; set; }
     }
 }

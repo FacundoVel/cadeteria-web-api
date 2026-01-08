@@ -1,6 +1,6 @@
 using System;
 
-namespace Cadeteria.Models
+namespace SistemaCadeteria.Models
 {
     public enum EstadoPedido
     {
