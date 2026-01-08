@@ -1,4 +1,4 @@
-namespace SistemaCadeteria
+namespace Cadeteria.Models
 {
     public class Cadete
     {

@@ -1,6 +1,6 @@
 using System;
 
-namespace SistemaCadeteria
+namespace Cadeteria.Models
 {
     public enum EstadoPedido
     {
@@ -15,6 +15,12 @@ namespace SistemaCadeteria
         public Cliente Cliente { get; private set; }
         public EstadoPedido Estado { get; private set; }
         public Cadete? CadeteAsignado { get; private set; }
+
+        public Pedido()
+        {
+            Cliente = new Cliente();
+            Estado = EstadoPedido.Pendiente;
+        }
 
         public Pedido(int nro, string obs, string nombreCliente, string dirCliente, string telCliente, string refCliente)
         {

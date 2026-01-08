@@ -1,4 +1,4 @@
-namespace SistemaCadeteria
+namespace Cadeteria.Models
 {
     public class Cliente
     {
@@ -7,6 +7,7 @@ namespace SistemaCadeteria
         public string Telefono { get; private set; }
         public string DatosReferenciaDireccion { get; private set; }
 
+        public Cliente(){ }
         //constructor
         public Cliente(string nombre, string direccion, string telefono, string datosRerefencia)
         {
@@ -15,6 +16,7 @@ namespace SistemaCadeteria
             Telefono = telefono;
             DatosReferenciaDireccion = datosRerefencia;
         }
+
     }
 
 }

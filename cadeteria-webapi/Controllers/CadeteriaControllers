@@ -1,0 +1,55 @@
+using Microsoft.AspNetCore.Mvc;
+using Cadeteria.Models;
+
+namespace Cadeteria.Controllers
+{
+    [ApiController]
+    [Route("api/[controller]")]
+    public class CadeteriaController : ControllerBase
+    {
+        private Cadeteria _cadeteria;
+
+        public CadeteriaController()
+        {
+            _cadeteria = Cadeteria.GetInstancia();
+        }
+
+        [HttpGet("GetPedidos")]
+        public IActionResult GetPedidos()
+        {
+            return Ok(_cadeteria.ListadoPedidos);
+        }
+
+        [HttpGet("GetCadetes")]
+        public IActionResult GetCadetes()
+        {
+            return Ok(_cadeteria.ListadoCadetes);
+        }
+
+        [HttpGet("GetInforme")]
+        public IActionResult GetPedidos()
+        {
+            var informe = new List<object>();
+            double totalGeneral = 0;
+
+            foreach(var cadete in _cadeteria.ListadoCadetes)
+            {
+                double jornal = _cadeteria.JonalACobrar(cadete.Id);
+                int envios = _cadeteria.ListadoPedidos.Count(p =>
+                p.CadeteAsignado != null &&
+                p.CadeteAsignado.Id == cadete.Id &&
+                p.Estado == EstadoPedido.Entregado);
+
+                totalGeneral += jornal;
+
+                informe.Add(new
+                {
+                    Cadete = cadete.Nombre,
+                    EnviosEntregados = envios,
+                    MontoGanado = jornal
+                });
+            }
+            return Ok(new { InformeDetallado = informe, TotalRecaudado = totalGeneral});
+        }
+    }
+}
