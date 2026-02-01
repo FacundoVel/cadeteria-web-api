@@ -21,6 +21,11 @@ namespace SistemaCadeteria.Models
         public List<Cadete> ListadoCadetes { get; private set; }
         public List<Pedido> ListadoPedidos { get; private set; }
         
+        public Cadeteria()
+        {
+            ListadoCadetes = new List<Cadete>();
+            ListadoPedidos = new List<Pedido>();
+        }
         private int _ultimoNumeroPedido;
 
         public Cadeteria(string nombre, string telefono)
