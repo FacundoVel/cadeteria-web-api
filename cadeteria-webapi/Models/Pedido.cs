@@ -14,7 +14,7 @@ namespace SistemaCadeteria.Models
         public string Obs { get; private set; }
         public Cliente Cliente { get; private set; }
         public EstadoPedido Estado { get; private set; }
-        public Cadete? CadeteAsignado { get; private set; }
+        public Cadete CadeteAsignado { get; private set; }
 
         public Pedido()
         {

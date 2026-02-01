@@ -5,14 +5,41 @@ using System.ComponentModel;
 namespace SistemaCadeteria.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("[controller]")]
     public class CadeteriaController : ControllerBase
     {
         private Cadeteria _cadeteria;
+        
+        //Instancias de clases de acceso a datos
+        private AccesoADatosCadeteria ADCadeteria;
+        private AccesoADatosCadetes ADCadetes;
+        private AccesoADatosPedidos ADPedidos;
 
+        //CONSTRUCTOR: Se ejecuta cada vez que alguien llama a la API
         public CadeteriaController()
         {
-            _cadeteria = Cadeteria.GetInstancia();
+            ADCadeteria = new AccesoADatosCadeteria();
+            ADCadetes = new AccesoADatosCadetes();
+            ADPedidos = new AccesoADatosPedidos();
+
+            //Cargamos la cadeteria base
+            _cadeteria = ADCadeteria.Obtener();
+
+            //Cargamos la lista de cadetes e insertamos en la cadeteria
+            _cadeteria.ListadoCadetes = ADCadetes.Obtener();
+
+            //cargamos la lista de pedidos y se la insertamos a la cadeteria
+            _cadeteria.ListadoPedidos = ADPedidos.Obtener();
+        }
+        //GET: Cadeteria
+        [HttpGet]
+        public ActionResult<Cadeteria> GetCadeteria()
+        {
+            if (_cadeteria == null)
+            {
+                return NotFound("No se pudo cargar Cadeteria.");
+            }
+            return Ok(_cadeteria);
         }
 
         [HttpGet("GetPedidos")]
@@ -65,6 +92,8 @@ namespace SistemaCadeteria.Controllers
                 datos.Cliente.Referencia
             );
 
+            ADPedidos.Guardar(_cadeteria.ListadoPedidos);
+
             return Ok($"Pedido creado exitosamente con número: {nroPedido}");
         }
 
@@ -74,7 +103,10 @@ namespace SistemaCadeteria.Controllers
             bool resultado = _cadeteria.AsignarPedido(idPedido, idCadete);
 
             if (resultado)
+            {
+                ADPedidos.Guardar(_cadeteria.ListadoPedidos);
                 return Ok($"Pedido {idPedido} asignado al cadete {idCadete}");
+            }    
             else
                 return BadRequest("No se pudo asignar. Verificá los ID.");
         }
@@ -85,9 +117,14 @@ namespace SistemaCadeteria.Controllers
             bool resultado = _cadeteria.CambiarEstadoPedido(idPedido, (int)nuevoEstado);
 
             if (resultado)
+            {
+                ADPedidos.Guardar(_cadeteria.ListadoPedidos);
                 return Ok($"Estado del pedido {idPedido} actualizado a {nuevoEstado}");
+            }
             else
+            {
                 return BadRequest("No se encontró el pedido.");
+            }
         }
     }
 

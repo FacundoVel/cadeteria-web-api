@@ -5,21 +5,11 @@ namespace SistemaCadeteria.Models
 {
     public class Cadeteria
     {
-        //patron SINGLETON
-        private static Cadeteria _instancia;
-        public static Cadeteria GetInstancia()
-        {
-            if(_instancia == null)
-            {
-                _instancia = new Cadeteria("Cadeteria web API", "123123123");
-            }
-            return _instancia;
-        }
-
+        
         public string Nombre { get; private set; }
         public string Telefono { get; private set; }
-        public List<Cadete> ListadoCadetes { get; private set; }
-        public List<Pedido> ListadoPedidos { get; private set; }
+        public List<Cadete> ListadoCadetes { get; set; }
+        public List<Pedido> ListadoPedidos { get; set; }
         
         public Cadeteria()
         {
@@ -36,12 +26,6 @@ namespace SistemaCadeteria.Models
             ListadoPedidos = new List<Pedido>();
             _ultimoNumeroPedido = 0;
 
-            //Carga inicial de datos (hardcodeo para test academico)
-            ListadoCadetes.Add(new Cadete(1, "Pepe", "Domicilio1", "381-111111"));
-            ListadoCadetes.Add(new Cadete(2, "Roque", "DomicilioRoque", "381-222222"));
-            ListadoCadetes.Add(new Cadete(3, "Mesias", "CasaRoque", "381-333333"));
-            
-            AltaPedido("Pedido de prueba", "Cliente Test", "Calle Falsa 123", "000-000", "Sin ref");
         }
 
     
