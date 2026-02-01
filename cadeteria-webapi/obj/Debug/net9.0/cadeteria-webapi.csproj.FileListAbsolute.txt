@@ -33,3 +33,6 @@ C:\Users\Facundo\Desktop\preparacion para taller2\TP_4\cadeteria-web-api\cadeter
 C:\Users\Facundo\Desktop\preparacion para taller2\TP_4\cadeteria-web-api\cadeteria-webapi\obj\Debug\net9.0\cadeteria-webapi.pdb
 C:\Users\Facundo\Desktop\preparacion para taller2\TP_4\cadeteria-web-api\cadeteria-webapi\obj\Debug\net9.0\cadeteria-webapi.genruntimeconfig.cache
 C:\Users\Facundo\Desktop\preparacion para taller2\TP_4\cadeteria-web-api\cadeteria-webapi\obj\Debug\net9.0\ref\cadeteria-webapi.dll
+C:\Users\Facundo\Desktop\preparacion para taller2\TP_4\cadeteria-web-api\cadeteria-webapi\bin\Debug\net9.0\cadeteria.json
+C:\Users\Facundo\Desktop\preparacion para taller2\TP_4\cadeteria-web-api\cadeteria-webapi\bin\Debug\net9.0\cadetes.json
+C:\Users\Facundo\Desktop\preparacion para taller2\TP_4\cadeteria-web-api\cadeteria-webapi\bin\Debug\net9.0\pedidos.json

@@ -10,11 +10,11 @@ namespace SistemaCadeteria.Models
 
     public class Pedido
     {
-        public int Nro { get; private set; }
-        public string Obs { get; private set; }
-        public Cliente Cliente { get; private set; }
-        public EstadoPedido Estado { get; private set; }
-        public Cadete CadeteAsignado { get; private set; }
+        public int Nro { get; set; }
+        public string Obs { get; set; }
+        public Cliente Cliente { get; set; }
+        public EstadoPedido Estado { get; set; }
+        public Cadete CadeteAsignado { get; set; }
 
         public Pedido()
         {

@@ -1,0 +1,14 @@
+[
+  {
+    "Nro": 1,
+    "Obs": "no hay",
+    "Cliente": {
+      "Nombre": "axel",
+      "Direccion": "casa-axel",
+      "Telefono": "381-123123",
+      "DatosReferenciaDireccion": "ref-axel"
+    },
+    "Estado": 0,
+    "CadeteAsignado": null
+  }
+]
