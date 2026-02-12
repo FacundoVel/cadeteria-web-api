@@ -30,10 +30,19 @@ namespace SistemaCadeteria.Models
     
         public int AltaPedido(string obs, string nombre, string direccion, string telefono, string referencia)
         {
-            _ultimoNumeroPedido++;
-            Pedido nuevoPedido = new Pedido(_ultimoNumeroPedido, obs, nombre, direccion, telefono, referencia);
+            int nuevoNumero;
+
+            if(ListadoPedidos.Count == 0)
+            {
+                nuevoNumero = 1;
+            }
+            else
+            {
+                nuevoNumero = ListadoPedidos.Max(p => p.Nro) + 1;
+            }
+            Pedido nuevoPedido = new Pedido(nuevoNumero, obs, nombre, direccion, telefono, referencia);
             ListadoPedidos.Add(nuevoPedido);
-            return _ultimoNumeroPedido;
+            return nuevoNumero;
         }
 
         public bool AsignarPedido(int nroPedido, int idCadete)

@@ -1,3 +1,31 @@
 [
-  
+  {
+    "Nro": 1,
+    "Obs": "observacion-patti",
+    "Cliente": {
+      "Nombre": null,
+      "Direccion": null,
+      "Telefono": null,
+      "DatosReferenciaDireccion": null
+    },
+    "Estado": 0,
+    "CadeteAsignado": null
+  },
+  {
+    "Nro": 2,
+    "Obs": "Observacion-asel",
+    "Cliente": {
+      "Nombre": null,
+      "Direccion": null,
+      "Telefono": null,
+      "DatosReferenciaDireccion": null
+    },
+    "Estado": 1,
+    "CadeteAsignado": {
+      "Id": 1,
+      "Nombre": "Juan Perez",
+      "Direccion": "Av. Roca 1200",
+      "Telefono": "3815111222"
+    }
+  }
 ]
