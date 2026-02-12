@@ -1,14 +1,3 @@
 [
-  {
-    "Nro": 1,
-    "Obs": "test2",
-    "Cliente": {
-      "Nombre": "raul",
-      "Direccion": "dir-raul",
-      "Telefono": "1231231",
-      "DatosReferenciaDireccion": "ref-raul"
-    },
-    "Estado": 0,
-    "CadeteAsignado": null
-  }
+  
 ]

@@ -8,7 +8,7 @@ public class AccesoADatosPedidos
 
     public List<Pedido> Obtener()
     {
-        if(File.Exists(rutaArchivo)) return new List<Pedido>();
+        if(!File.Exists(rutaArchivo)) return new List<Pedido>();
 
         string jsonString = File.ReadAllText(rutaArchivo);
         return JsonSerializer.Deserialize<List<Pedido>>(jsonString);

@@ -1,12 +1,12 @@
 [
   {
     "Nro": 1,
-    "Obs": "no hay",
+    "Obs": "pedido de valentin",
     "Cliente": {
-      "Nombre": "axel",
-      "Direccion": "casa-axel",
-      "Telefono": "381-123123",
-      "DatosReferenciaDireccion": "ref-axel"
+      "Nombre": "valentin patti",
+      "Direccion": "direccion de patti",
+      "Telefono": "381-123123123",
+      "DatosReferenciaDireccion": "referencia-patti"
     },
     "Estado": 0,
     "CadeteAsignado": null

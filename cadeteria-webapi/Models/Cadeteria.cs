@@ -24,7 +24,6 @@ namespace SistemaCadeteria.Models
             Telefono = telefono;
             ListadoCadetes = new List<Cadete>();
             ListadoPedidos = new List<Pedido>();
-            _ultimoNumeroPedido = 0;
 
         }
 
